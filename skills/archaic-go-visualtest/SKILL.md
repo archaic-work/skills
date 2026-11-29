@@ -1,6 +1,6 @@
 ---
 name: archaic-go-visualtest
-description: Implement, review, and maintain deterministic browser UI scenarios and screenshot-based pull-request comparisons for Go web applications. Use when creating stable scenario IDs, test fixtures, headless Chromium capture, Rod-based browser tests, capture manifests, image diffs, and PR visual review workflows. This is a specialized complement to archaic-go, not a requirement for Go CLI or API-only projects.
+description: Implement, review, and maintain deterministic browser UI scenarios and screenshot-based pull-request comparisons for Go web applications. Use when creating stable scenario IDs, test fixtures, headless Chromium capture, Rod-based browser tests, capture manifests, image diffs, retrieval of published CI screenshots, and PR visual review workflows. This is a specialized complement to archaic-go, not a requirement for Go CLI or API-only projects.
 ---
 
 # Archaic Go visualtest
@@ -11,7 +11,7 @@ Validate visible browser behavior through reproducible scenarios and real Chromi
 
 1. Inspect the application's existing browser tests, scenario definitions, fixtures, CI configuration and project maintenance skill. Reuse a working Playwright or other browser suite rather than replacing it solely for consistency.
 2. Define stable scenario IDs, checkpoints, fixtures and variants using [scenario-driven browser testing](references/ui-scenarios.md). Keep assertions and browser interactions in application test code, not in scenario JSON.
-3. Run the actual checked-out application assets in an isolated Chromium context. Pin browser, OS, fonts, viewport, theme, locale, timezone and data; verify interactive behavior before taking screenshots.
+3. When reviewing existing CI evidence, use the artifact access documented by the project before requesting new captures or manual exports. Where CI Evidence MCP is configured, identify the exact candidate and baseline using `list_runs` and `get_run`, read the comparison report and manifests with `get_visual_summary`, and retrieve actual PNGs with `get_screenshot` using the run ID and inventory filenames. Inspect the changed views (baseline, candidate and diff where needed); do not infer visual quality from pixel counts or filenames alone. Report inaccessible or expired evidence, contract changes and uninspected images explicitly. For new captures or reproduction, run the actual checked-out application assets in an isolated Chromium context. Pin browser, OS, fonts, viewport, theme, locale, timezone and data; verify interactive behavior before taking screenshots.
 4. Use the optional external Go module's `visualtest` and `visualtest/rod` packages when they fit the project. Read [visualtest API and CLI usage](references/visualtest-api.md) for imports, capture manifests, fixture contracts and compare commands.
 5. For PR comparisons, resolve the project's visual baseline policy and record the exact baseline and candidate commit SHAs. Render both with identical toolchains. Compare only matching scenario contracts; classify added, removed and contract-changed views separately from actual pixel differences.
 6. Report changed scenarios, failures, missing captures and checks not run. Keep CI artifacts short-lived and synthetic; never publish real sessions, user data or credentials.

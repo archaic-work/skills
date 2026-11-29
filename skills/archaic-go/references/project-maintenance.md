@@ -7,6 +7,7 @@ Use a project-specific skill as the actionable maintenance playbook for both hum
 - Cover purpose, architecture and invariants, code navigation, environment and configuration, build/test/run commands, common changes and extension points, debugging, and release or operational procedures as applicable.
 - Keep `SKILL.md` concise with clear triggering metadata; put detailed procedures and reusable helpers in linked references or scripts. Make the entry point discoverable from the repository's existing agent instructions or a minimal link.
 - Read the project's skill before changing the project and update it alongside changes to behavior, architecture, tooling, or maintenance procedures. For an existing project without one, create it from verified repository facts; do not invent commands or procedures.
+- Document the actual CI evidence retrieval path: configured connector or artifact access, repository/run identifiers, revision and baseline selection, available logs/reports/images, retention, and the distinction between test and pipeline status. Prefer existing evidence retrieval over manual operator exports; keep provider-specific instructions in the project skill.
 - For projects with browser UI scenarios, record fixtures, browser test commands, screenshot capture and PR review in the project skill; follow the separate `archaic-go-visualtest` skill when available.
 
 ## Review checklist

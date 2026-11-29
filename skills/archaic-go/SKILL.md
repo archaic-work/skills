@@ -1,6 +1,6 @@
 ---
 name: archaic-go
-description: Develop, refactor, review, test, and maintain Go projects using Archaic conventions. Use for Go architecture, APIs, HTTP services, structured logging and flight-recorder compliance reviews, database access, concurrency, project scaffolding, NixOS development shells, Helix integration, SOPS/age setup, and project-specific maintenance guidance. Prefer idiomatic Go and existing project patterns; use the separate archaic-go-visualtest skill for browser screenshot scenarios and PR visual comparisons.
+description: Develop, refactor, review, test, and maintain Go projects using Archaic conventions. Use for Go architecture, APIs, HTTP services, structured logging and flight-recorder compliance reviews, database access, concurrency, project scaffolding, NixOS development shells, Helix integration, SOPS/age setup, project-specific maintenance guidance, and review of existing CI evidence. Prefer idiomatic Go and existing project patterns; use the separate archaic-go-visualtest skill for browser screenshot scenarios and PR visual comparisons.
 ---
 
 # Archaic Go
@@ -14,6 +14,7 @@ Develop minimal, explicit, idiomatic Go projects. Keep Go responsible for module
 3. Keep clear ownership of state and resources. Prefer explicit dependencies, contexts, cancellation, and operationally meaningful errors over hidden globals and speculative abstractions.
 4. Choose the smallest relevant workflow below. Read its linked reference before applying specialized conventions; do not load unrelated references for ordinary changes.
 5. Format and validate the affected Go code with `gofmt`, relevant `go test` commands and `go vet ./...` where applicable. Run `go test -race` when concurrency changes warrant it. Report checks not performed.
+6. When asked to review or diagnose an existing CI run, read the project's evidence-access instructions and use its configured read-only CI connector before asking the operator for logs or rerunning checks. Where CI Evidence MCP is configured, use `list_runs` with the exact repository and candidate SHA, `get_run` to confirm the run and baseline, and `get_log` with its exact artifact names and returned pagination offsets. Match evidence to the requested revision; do not confuse test results with final pipeline or deployment status. Missing, expired, inaccessible or incomplete evidence is not a pass.
 
 ## Workflow references
 
