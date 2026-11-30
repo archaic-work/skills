@@ -1,20 +1,10 @@
-# Project maintenance skill
+# Go project maintenance
 
-Use a project-specific skill as the actionable maintenance playbook for both human maintainers and coding agents. Keep it versioned alongside the project and give it an unambiguous project-specific name.
+Use `archaic-documentation` for repository knowledge, task routing and consolidation. Keep Go-specific working rules in AGENTS.md; link the actual flake, module, tests, entry points and CI configuration instead of copying them.
 
-- Create a dedicated skill for every project, teaching both human maintainers and coding agents how to maintain and extend it. Keep the skill versioned with the project and name it for that project.
-- Use the project skill as the canonical maintainer playbook. Keep a concise README for human orientation, installation and usage; avoid duplicating detailed maintenance instructions in parallel documents.
-- Cover purpose, architecture and invariants, code navigation, environment and configuration, build/test/run commands, common changes and extension points, debugging, and release or operational procedures as applicable.
-- Keep `SKILL.md` concise with clear triggering metadata; put detailed procedures and reusable helpers in linked references or scripts. Make the entry point discoverable from the repository's existing agent instructions or a minimal link.
-- Read the project's skill before changing the project and update it alongside changes to behavior, architecture, tooling, or maintenance procedures. For an existing project without one, create it from verified repository facts; do not invent commands or procedures.
-- Document the actual CI evidence retrieval path: configured connector or artifact access, repository/run identifiers, revision and baseline selection, available logs/reports/images, retention, and the distinction between test and pipeline status. Prefer existing evidence retrieval over manual operator exports; keep provider-specific instructions in the project skill.
-- For projects with browser UI scenarios, record fixtures, browser test commands, screenshot capture and PR review in the project skill; follow the separate `archaic-go-visualtest` skill when available.
+- Make the CI evidence retrieval path discoverable from the task index. Preserve non-derivable connector/access prerequisites, revision and baseline selection, artifact retention limits and evidence semantics. Prefer the configured read-only CI connector over manual exports; link its actual contract and distinguish test results from pipeline/deployment status.
+- For browser scenarios use `archaic-go-visualtest`. Route to scenario definitions, fixtures, commands and review procedures; keep executable contracts in tests and CI, not prose.
+- Keep provider-specific deployment and credential boundaries in the owning project or infrastructure repository. Never duplicate secrets or mutable resource inventories.
+- Create a project-specific skill only for a demonstrated recurring workflow that benefits from reusable procedural instructions. Link the authoritative project knowledge instead of copying it; do not require one per project.
 
-## Review checklist
-
-- Do the documented paths and commands exist at the current revision?
-- Can a new maintainer locate the relevant code, run tests, change a feature, debug a failure, and understand the release process?
-- Are project-specific secrets, services and configuration described without exposing credentials?
-- Are deployment and CI instructions grounded in the current owning repositories? Link to operational procedures rather than copying mutable infrastructure details.
-- Does the repository README provide a human-friendly entry point without duplicating the full maintenance playbook?
-- Were the skill's instructions updated when behavior or tooling changed?
+Check that a new agent can locate the relevant code, validation and operational entry points without preloading the repository's entire documentation. Verify paths and commands against the current revision; preserve unresolved limits and report checks not performed.
