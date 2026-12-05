@@ -53,7 +53,7 @@ Apply these conventions proportionally to the task and project. Do not rewrite w
 - Use the standard `testing` package and test observable behavior rather than implementation details.
 - Prefer real components and lightweight fixtures to mocks; use test doubles only at meaningful boundaries.
 - Keep tests deterministic with explicit setup and cleanup. Use table-driven tests when they improve readability.
-- Run relevant unit and integration tests; use race detection when concurrency is involved.
+- Apply `archaic-testing` to choose evidence and scope. Run routine regressions and select relevant conditional integration, compatibility, acceptance or investigation checks; use race detection when concurrency is involved. Follow [Go test layout and execution](testing.md) and project-required gates.
 - For browser-facing Go applications needing screenshot scenarios or PR visual review, use `archaic-go-visualtest` when available. Preserve existing proven browser suites.
 
 ### API protocols and compatibility

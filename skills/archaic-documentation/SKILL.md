@@ -11,7 +11,7 @@ Preserve knowledge, not descriptions. Retrieve facts from authoritative sources.
 
 - Code, configuration, schemas and tests: implementation, desired state and executable contracts. Inspect the owning source instead of repeating values, versions, inventories, dependency graphs, commands already exposed by scripts or test assertions.
 - Live systems: actual deployed state; use authorized read-only observation. Desired state and passing tests are not live evidence.
-- Maintained knowledge: decision rationale, intent, invariants, trade-offs, trust boundaries, external dependencies, observations and safe procedures that cannot reliably be recovered from implementation at reasonable cost.
+- Maintained knowledge: decision rationale, intent, invariants, trade-offs, trust boundaries, external dependencies, observations, validity conditions and safe procedures that cannot reliably be recovered from implementation at reasonable cost.
 - Issues, CI and Git history: plans, progress, dated evidence and retired implementation/migration steps. Preserve precise links, including immutable historical revisions when useful. Never turn old instructions or a one-time destructive authorization into current policy.
 
 ## Minimal knowledge structure
@@ -25,7 +25,7 @@ Use compact English Markdown for maintained knowledge, agent rules, code-adjacen
 | docs/INDEX.md | Route task to relevant knowledge, implementation and optional runbook |
 | docs/adr/ | Dated decisions, context, rationale, rejected alternatives, consequences and scope/supersession |
 | docs/context/ | Non-derivable intent, boundaries, constraints, external facts and limitations |
-| docs/runbooks/ | Repeatable operational and recovery steps: prerequisites, ordering, approvals, failure handling and verification |
+| docs/runbooks/ | Repeatable operational, validation and recovery steps: selection, prerequisites, ordering, approvals, failure handling and verification |
 
 Create files only when they have useful content; no mandatory empty sections or directories. Preserve required external docs and useful compatibility pointers; do not duplicate them. Prefer existing executable scripts to parallel command recipes. Keep recovery instructions accessible during the failure they address; never include secret values.
 
@@ -35,6 +35,10 @@ Create files only when they have useful content; no mandatory empty sections or 
 - **Maintain:** Read AGENTS and matching index entries, then relevant implementation. On each change ask: can an agent reliably recover this fact from an authoritative source at reasonable cost? If yes, link or leave docs unchanged. Otherwise update the owning knowledge file. Record changed rationale, not just changed behavior. Supersede stale guidance rather than accumulating corrections. Do not rewrite unrelated documentation.
 - **Consolidate:** Inventory existing docs, including nested instructions and cross-repository links. Read the relevant old content and reconcile with implementation and available evidence. Classify each retained fact by source ownership. Preserve rationale, uncertainty, non-derivable observations and recovery/safety details; mark historical dates unknown rather than inventing them. Move retired material out of active instructions, preserve history links and necessary compatibility entry points. Remove duplication only after mapping the knowledge to its new owner or source. Do not change implementation or runtime just to match prose.
 - **Synthesize:** Use the task index, relevant ADRs, context, runbooks, code and evidence to produce the requested explanation or transferable design. Distinguish current desired state, observed state, historical choices and generalizable principles; cite sources and state gaps. Do not add generated material to maintained docs unless there is an explicit ongoing need.
+
+## Verification knowledge
+
+Use `archaic-testing` for deciding what evidence to acquire, what to retain and when to revalidate. Preserve consequential findings as they emerge, including relevant conditions, negative results, unresolved questions and dated evidence. Route from the affected topic to the executable check or historical reproduction recipe. Keep `AGENTS.md` focused on default validation and routing; use the index, owning context or ADR, and a validation runbook or executable target for non-obvious conditional execution, including which changes or observations require it. Keep commands and enforced selection in their owning executable source. Distinguish routine regression, conditional checks and investigation-only probes without a duplicate register or mandatory per-test documentation. When consolidating, preserve both the finding and its route to revalidation.
 
 ## Context and review
 
