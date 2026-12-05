@@ -45,7 +45,7 @@ A product uses a pinned platform and has fast local regression, a real dependenc
 | Change | Consider |
 | --- | --- |
 | Own logic | Affected regressions, contract use and integration risks; required CI. |
-| Dependency revision | Actual candidate behavior and affected integrations; not just a fixture or version update. |
+| Dependency revision | Assess affected documented contracts and integrations; exercise the actual candidate when residual uncertainty or required gates warrant it. |
 | Packaging or configuration | Affected real runtime and enforcement boundaries. |
 | Live environment | Authorized acceptance checks appropriate to the actual deployment. |
 | Independent upstream change | Triggered, periodic or continuous verification as risk warrants. |
@@ -61,7 +61,7 @@ Separate three independent decisions:
 | Question | Appropriate treatment |
 | --- | --- |
 | Does product code still use the authentication boundary correctly? | Routine product regression; real enforcement checks when the affected integration warrants them. |
-| Does a changed proxy or configuration still satisfy the required external contract? | Select the relevant real compatibility checks against the candidate. |
+| Does a changed proxy or configuration still satisfy the required external contract? | Assess the affected contract and select real candidate checks for material uncertainty or required validation. |
 | Are the earlier empirical timing or fault findings still adequate for a current decision? | Retrieve the evidence; run the retained characterization probe if it is insufficient or plausibly invalidated. |
 
 A probe may be useful even when it has no recurring PASS/FAIL obligation. Keep its original environment reproducible when needed, but distinguish that reproduction from a new run against the current candidate. Do not assume an archived probe still builds or that its old observations apply to a new version. Promote only the necessary assertions to durable protection. If characterization is also a required compatibility check, select it whenever that requirement applies; do not exempt it merely because it originated as an experiment.
@@ -83,6 +83,18 @@ For a new Go project, use package-local routine tests and explicitly selected co
 
 No new registry is required. An agent starting from the authentication topic must be able to reach the prior evidence, decide whether it still answers the question, and locate the appropriate check. An agent changing unrelated product logic should not need to load that context or execute its probe.
 
+## 7. Trust the dependency contract; verify its use and the deployed boundary
+
+A service relies on a trusted network-policy implementation to isolate backends. Assume the applicable documented policy semantics; do not add a generic packet-filtering conformance suite to the product. Distinguish three responsibilities:
+
+| Responsibility | Appropriate evidence |
+| --- | --- |
+| Dependency: implement documented policy semantics | Applicable upstream contract and existing assurance; investigate a concrete defect, contract change or other material doubt, not the mere absence of a local test. |
+| Product: express intended isolation | Verify generated selectors, ports, resource lifecycle and product-specific integration paths; test changes that could permit unintended access. |
+| Platform: enforce isolation in the actual deployment | Check enabled policy enforcement, actual labels, additive or conflicting rules, alternate paths and relevant permissions; use targeted positive and negative reachability checks when required by the trust boundary or acceptance policy. |
+
+An unrelated product change does not reopen platform characterization. A changed selector warrants product checks; a new deployment or material network configuration change warrants the applicable acceptance checks. An upgrade preserving the relevant documented contract is not by itself a reason to re-prove packet filtering; a relevant known regression may be. Keep required acceptance checks and prior evidence. A review must not label lack of generic network-policy tests a product compliance gap; distinguish a missing product assertion from genuinely pending platform acceptance.
+
 ## Review the skill through representative tasks
 
-Use the examples above as prompts for later evaluation in fresh sessions, preferably with repository evidence available. Compare behavior with and without the skill under comparable conditions. Look for correct retrieval, justified investigation scope, sufficient evidence capture, accurate conclusion and validity conditions, appropriate continued protection, correct selection or non-selection of retained probes, discoverable conditional checks, and no needless process artifacts. Track actual execution, maintenance, context and repeated-investigation costs where available; do not infer savings from test count alone. Treat an isolated successful application as preliminary evidence, not general validation.
+Use the examples above as prompts for later evaluation in fresh sessions, preferably with repository evidence available. Compare behavior with and without the skill under comparable conditions. Look for correct retrieval, justified investigation scope, sufficient evidence capture, accurate conclusion and validity conditions, appropriate continued protection, justified reliance on documented dependency contracts, correct ownership of pending acceptance and no invented compliance gaps, correct selection or non-selection of retained probes, discoverable conditional checks, and no needless process artifacts. Track actual execution, maintenance, context and repeated-investigation costs where available; do not infer savings from test count alone. Treat an isolated successful application as preliminary evidence, not general validation.
