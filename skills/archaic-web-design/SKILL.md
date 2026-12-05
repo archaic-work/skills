@@ -15,7 +15,7 @@ Build related sites that look unmistakably part of one family: Heritage paper an
 4. Select native/Oat controls with [component guide](references/oat.md). Verify unclear APIs against the **installed Oat version** and [official docs](https://oat.ink/components/). Never recreate an available interaction or add a UI framework just for appearance.
 5. Use **Lucide only** for interface icons. Prefer a small set of locally stored SVGs over an icon runtime, icon font, or mixed libraries; keep icons functional rather than decorative. Read [icon guidance](references/icons.md) when adding or reviewing icons. Respect an existing project's icon implementation while aligning new icons with Lucide.
 6. Follow [design rules](references/design.md): sans for communication, mono for specification; headings use moderate weight, prose stays left-aligned, and sections must breathe. Style semantic elements in the shared stylesheet. Do not introduce presentational `div` wrappers or classes by default; allow a purposeful wrapper or class only where semantics or a specific Oat component require it. For a new UI pattern or markup review, consult the concise [prefer/avoid examples](references/examples.md); skip them for routine content edits.
-7. Run the [verification checklist](references/checks.md) for each UI change; report checks not performed.
+7. Run the [verification checklist](references/checks.md) for each UI change; report checks not performed. Use `archaic-testing` for test purpose, scope and revalidation, and `archaic-go-visualtest` for automated browser scenarios in applicable Go applications. Preserve shared visual properties through repeatable checks where warranted; do not impose browser tooling on non-UI projects.
 
 ## Boundaries
 

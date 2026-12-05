@@ -11,6 +11,8 @@ For each changed site, check:
 7. **Five regression checks:** (a) exactly one line per section boundary, no redundant `hr`/border stacking; (b) headings stay moderate-weight (500), never default 700+; (c) sans for structure, operations, and prose even when nested, mono for code/identifiers; (d) major sections and content groups use shared spacing tokens and do not feel cramped; (e) paragraphs are start-aligned, including hero text. Review at phone and desktop sizes.
 8. **Consistency:** confirm new styles are either reusable family rules or genuinely local layout; do not fork design tokens. Test any changed JavaScript using the project test commands.
 
+Use `archaic-testing` to distinguish routine visual regression from compatibility checks on Oat, theme, browser or font changes, target-environment acceptance and exploratory UI probes. Preserve the checklist for each changed site; automate relevant recurring properties with the project's existing tools and select additional scenarios according to risk. Keep one-off exploration out of routine CI unless it protects a continuing property.
+
 For skill-level regression testing, ask two or three different coding agents to implement the same small page and inspect these five criteria side by side. Do not claim agent reliability improved without comparing results.
 
 Report what was actually exercised and any unsupported browsers or intentional deviations. Do not claim a visual/browser test without running one.

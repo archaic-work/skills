@@ -8,6 +8,7 @@ Portable [Agent Skills](https://agentskills.io/specification) for the `archaic.w
 - **[archaic-go](skills/archaic-go/SKILL.md)** — idiomatic Go development, architecture, NixOS tooling, HTTP diagnostics, and project maintenance.
 - **[archaic-go-visualtest](skills/archaic-go-visualtest/SKILL.md)** — deterministic browser scenarios, Chromium captures, and screenshot-based PR review for Go web applications.
 
+- **[archaic-testing](skills/archaic-testing/SKILL.md)** — technology-independent, risk-driven exploration, evidence preservation, architectural fitness functions, and conditional validation.
 - **[archaic-documentation](skills/archaic-documentation/SKILL.md)** — technology-independent, agent-first repository knowledge, decisions, context, runbooks, and on-demand synthesis.
 
 ## Install
@@ -19,11 +20,16 @@ npx skills add archaic-work/skills --skill archaic-web-design
 npx skills add archaic-work/skills --skill archaic-go
 npx skills add archaic-work/skills --skill archaic-go-visualtest
 npx skills add archaic-work/skills --skill archaic-documentation
+npx skills add archaic-work/skills --skill archaic-testing
 ```
 
 The repository is public. Alternatively, clone it and install a skill from the local path. Install per project and review changes when updating instead of relying on global mutable conventions.
 
-In a project's `AGENTS.md`, name the applicable skills. For example: `For Go development, use archaic-go. For browser screenshot scenarios and PR visual comparisons, use archaic-go-visualtest.` For a website's visual styling, use `archaic-web-design`. For repository knowledge and documentation changes, use `archaic-documentation`; keep project-specific rules in `AGENTS.md`.
+In a project's `AGENTS.md`, name the applicable skills. For example: `For Go development, use archaic-go. For browser screenshot scenarios and PR visual comparisons, use archaic-go-visualtest.` For test strategy, experiments, dependency changes and verification selection, use `archaic-testing`. For a website's visual styling, use `archaic-web-design`. For repository knowledge and documentation changes, use `archaic-documentation`; keep project-specific rules in `AGENTS.md`. Install the complementary skills relevant to the project; each remains independently installable.
+
+## Engineering workflow
+
+`archaic-testing` determines what to investigate, what evidence is sufficient, what to protect and when to revalidate. `archaic-documentation` determines where non-derivable knowledge belongs and how an agent finds it. `archaic-go` implements this strategy through idiomatic Go tests and explicit conditional entry points; `archaic-go-visualtest` provides reproducible browser scenarios and evidence. `archaic-web-design` defines the UI properties to verify. Retained experiments are not automatically part of routine CI; use the project's knowledge and executable selection mechanisms to find and run the relevant checks.
 
 ## Applying the theme
 
@@ -44,6 +50,7 @@ skills-ref validate skills/archaic-web-design
 skills-ref validate skills/archaic-go
 skills-ref validate skills/archaic-go-visualtest
 skills-ref validate skills/archaic-documentation
+skills-ref validate skills/archaic-testing
 ```
 
 Check the web-design page shell in a browser using the website's pinned Oat assets. The Go visualtest library has its own Go tests and CI in its separate source repository. No application runtime code or font files are bundled in this skill collection.
